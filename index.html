@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="موقع الألعاب الترفيهية - العب لعبة الثعبان وXO الآن مجاناً" />
+  <title>GameZone </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@400;700;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Animated Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">Game<span class="logo-accent">Zone</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#games" class="nav-link active">الألعاب</a>
+        <a href="#leaderboard" class="nav-link">لوحة الصدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-badge">🚀 العب الآن</p>
+      <h1 class="hero-title">عالم الألعاب<br /><span class="gradient-text">الترفيهية</span></h1>
+      <p class="hero-subtitle">استمتع بأفضل الألعاب الكلاسيكية بتصميم عصري ومثير</p>
+      <a href="#games" class="btn-hero">ابدأ اللعب الآن</a>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card-snake">
+        <span class="card-emoji">🐍</span>
+        <span>الثعبان</span>
+      </div>
+      <div class="floating-card card-xo">
+        <span class="card-emoji">❌</span>
+        <span>XO</span>
+      </div>
+
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <section class="games-section" id="games">
+    <div class="section-header">
+      <h2 class="section-title">اختر لعبتك</h2>
+      <p class="section-sub">ألعاب كلاسيكية بلمسة حديثة</p>
+    </div>
+
+    <div class="games-grid">
+      <!-- Snake Game Card -->
+      <div class="game-card" id="snakeCard">
+        <div class="game-card-glow glow-green"></div>
+        <div class="game-card-inner">
+          <div class="game-icon snake-icon">🐍</div>
+          <h3 class="game-name">لعبة الثعبان</h3>
+          <p class="game-desc">تحكم في الثعبان وكل الطعام دون أن تصطدم بالجدران أو بنفسك!</p>
+          <div class="game-stats">
+            <div class="stat"><span class="stat-val" id="snakeHighScore">0</span><span class="stat-label">أعلى
+                نقطة</span></div>
+            <div class="stat"><span class="stat-val">∞</span><span class="stat-label">مستوى</span></div>
+          </div>
+          <button class="btn-play btn-green" id="openSnake">العب الآن</button>
+        </div>
+      </div>
+
+      <!-- XO Game Card -->
+      <div class="game-card" id="xoCard">
+        <div class="game-card-glow glow-purple"></div>
+        <div class="game-card-inner">
+          <div class="game-icon xo-icon">❌⭕</div>
+          <h3 class="game-name">لعبة XO</h3>
+          <p class="game-desc">العب ضد صديق أو الذكاء الاصطناعي في لعبة الإكس والدائرة الكلاسيكية!</p>
+          <div class="game-stats">
+            <div class="stat"><span class="stat-val" id="xoWins">0</span><span class="stat-label">انتصارات</span></div>
+            <div class="stat"><span class="stat-val" id="xoLosses">0</span><span class="stat-label">هزائم</span></div>
+          </div>
+          <button class="btn-play btn-purple" id="openXO">العب الآن</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Leaderboard Section -->
+  <section class="leaderboard-section" id="leaderboard">
+    <div class="section-header">
+      <h2 class="section-title">🏆 لوحة الصدارة</h2>
+      <p class="section-sub">أعلى النتائج في لعبة الثعبان</p>
+    </div>
+    <div class="leaderboard-table">
+      <div class="lb-header">
+        <span>#</span><span>اللاعب</span><span>النقاط</span>
+      </div>
+      <div class="lb-body" id="lbBody">
+        <div class="lb-empty">لا توجد نتائج بعد. العب وسجّل اسمك!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>سيف الله طارق | GameZone © 2026</p>
+  </footer>
+
+  <!-- =================== SNAKE MODAL =================== -->
+  <div class="modal-overlay" id="snakeModal">
+    <div class="modal snake-modal-box">
+      <button class="modal-close" id="closeSnake">✕</button>
+      <h2 class="modal-title">🐍 لعبة الثعبان</h2>
+
+      <div class="snake-controls-row">
+        <div class="score-display">
+          <span class="score-label">النقاط</span>
+          <span class="score-value" id="snakeScore">0</span>
+        </div>
+        <div class="score-display">
+          <span class="score-label">أعلى نقطة</span>
+          <span class="score-value" id="snakeBest">0</span>
+        </div>
+        <div class="score-display">
+          <span class="score-label">المستوى</span>
+          <span class="score-value" id="snakeLevel">1</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        <div class="canvas-overlay" id="snakeOverlay">
+          <div class="overlay-content">
+            <div class="overlay-emoji">🐍</div>
+            <h3 id="overlayTitle">جاهز؟</h3>
+            <p id="overlayMsg">استخدم مفاتيح الأسهم أو WASD للتحكم</p>
+            <button class="btn-start" id="snakeStartBtn">ابدأ اللعبة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="mobile-dpad">
+        <button class="dpad-btn" id="dUp">▲</button>
+        <div class="dpad-row">
+          <button class="dpad-btn" id="dLeft">◀</button>
+          <div class="dpad-center">•</div>
+          <button class="dpad-btn" id="dRight">▶</button>
+        </div>
+        <button class="dpad-btn" id="dDown">▼</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== XO MODAL =================== -->
+  <div class="modal-overlay" id="xoModal">
+    <div class="modal xo-modal-box">
+      <button class="modal-close" id="closeXO">✕</button>
+      <h2 class="modal-title">❌ لعبة XO ⭕</h2>
+
+      <!-- Mode Selection -->
+      <div class="xo-mode-select" id="xoModeSelect">
+        <h3>اختر وضع اللعب</h3>
+        <div class="mode-cards">
+          <button class="mode-card" id="modeVsAI">
+            <span class="mode-icon">🤖</span>
+            <span class="mode-name">ضد الذكاء الاصطناعي</span>
+          </button>
+          <button class="mode-card" id="modeVsPlayer">
+            <span class="mode-icon">👥</span>
+            <span class="mode-name">لاعبان (على نفس الجهاز)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Board -->
+      <div class="xo-game-area" id="xoGameArea" style="display:none;">
+        <div class="xo-scoreboard">
+          <div class="xo-player" id="xoP1Panel">
+            <span class="xo-sym x-sym">X</span>
+            <span class="xo-pname" id="xoP1Name">أنت</span>
+            <span class="xo-pscore" id="xoP1Score">0</span>
+          </div>
+          <div class="xo-draws">
+            <span class="xo-draw-label">تعادل</span>
+            <span class="xo-draw-val" id="xoDraws">0</span>
+          </div>
+          <div class="xo-player" id="xoP2Panel">
+            <span class="xo-sym o-sym">O</span>
+            <span class="xo-pname" id="xoP2Name">خصم</span>
+            <span class="xo-pscore" id="xoP2Score">0</span>
+          </div>
+        </div>
+
+        <p class="xo-turn-msg" id="xoTurnMsg">دور اللاعب X</p>
+
+        <div class="xo-board" id="xoBoard">
+          <div class="xo-cell" data-index="0"></div>
+          <div class="xo-cell" data-index="1"></div>
+          <div class="xo-cell" data-index="2"></div>
+          <div class="xo-cell" data-index="3"></div>
+          <div class="xo-cell" data-index="4"></div>
+          <div class="xo-cell" data-index="5"></div>
+          <div class="xo-cell" data-index="6"></div>
+          <div class="xo-cell" data-index="7"></div>
+          <div class="xo-cell" data-index="8"></div>
+        </div>
+
+        <div class="xo-result-banner" id="xoResultBanner" style="display:none;">
+          <span id="xoResultText"></span>
+        </div>
+
+        <div class="xo-actions">
+          <button class="btn-xo-action" id="xoRestart">جولة جديدة</button>
+          <button class="btn-xo-action btn-secondary" id="xoBack">تغيير الوضع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name Input Modal for Snake -->
+  <div class="modal-overlay" id="nameModal">
+    <div class="modal name-modal-box">
+      <h2>🏆 تهانينا!</h2>
+      <p id="nameModalScore"></p>
+      <input type="text" id="playerNameInput" class="name-input" placeholder="أدخل اسمك هنا..." maxlength="20" />
+      <button class="btn-start" id="saveScoreBtn">حفظ النتيجة</button>
+    </div>
+  </div>
+
+
+
+  <!-- Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="main.js"></script>
+  <script src="snake.js"></script>
+  <script src="xo.js"></script>
+</body>
+
+</html>
